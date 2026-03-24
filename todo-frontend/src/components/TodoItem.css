@@ -1,0 +1,151 @@
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  transition: all 0.25s ease;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.todo-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(99, 179, 237, 0.25);
+  transform: translateX(2px);
+}
+
+.todo-item.completed {
+  background: rgba(72, 187, 120, 0.05);
+  border-color: rgba(72, 187, 120, 0.2);
+}
+
+.todo-item.completed:hover {
+  background: rgba(72, 187, 120, 0.09);
+  border-color: rgba(72, 187, 120, 0.35);
+  transform: translateX(2px);
+}
+
+/* Checkbox */
+.todo-checkbox {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  margin-top: 2px;
+}
+
+.todo-item.completed .todo-checkbox {
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  border-color: transparent;
+}
+
+.todo-checkbox:hover {
+  border-color: #63b3ed;
+  background: rgba(99, 179, 237, 0.12);
+  transform: scale(1.1);
+}
+
+.check-icon {
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.check-empty {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* Content */
+.todo-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin: 0 0 4px 0;
+  word-break: break-word;
+  transition: all 0.2s ease;
+}
+
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  color: #718096;
+}
+
+.todo-description {
+  font-size: 0.85rem;
+  color: #718096;
+  margin: 0 0 8px 0;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.todo-item.completed .todo-description {
+  text-decoration: line-through;
+  color: #4a5568;
+}
+
+.todo-date {
+  font-size: 0.75rem;
+  color: #4a5568;
+  margin: 0;
+}
+
+/* Actions */
+.todo-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.edit-btn:hover:not(:disabled) {
+  background: rgba(99, 179, 237, 0.2);
+  transform: scale(1.1);
+}
+
+.delete-btn:hover {
+  background: rgba(252, 129, 129, 0.2);
+  transform: scale(1.1);
+}
+
+.action-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
